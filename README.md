@@ -1,73 +1,81 @@
-# React + TypeScript + Vite
+# **Компоненты в React**
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## **Статус проекта**
 
-Currently, two official plugins are available:
+## **Описание проекта**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Проект **"Компоненты в React"** является ключевым заданием учебного курса, направленным на глубокое понимание архитектуры React. React поощряет разработку интерфейсов как набор **независимых, многократно используемых компонентов**.
 
-## React Compiler
+В рамках этого репозитория мы не только создаем рабочее приложение, но и сравниваем два основных подхода к созданию компонентов: **функциональный (с использованием хуков)**, который является современным стандартом, и **классовый**, который демонстрирует историческое и фундаментальное наследие библиотеки. Основной акцент сделан на правильную передачу данных и конфигурации через **пропсы** (props), обеспечивая однонаправленный поток данных и предсказуемость состояния.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Проект реализован на базе шаблона **Vite \+ React \+ TypeScript**. Использование **TypeScript** повышает надёжность кода, обеспечивая строгую типизацию пропсов и структур данных на всем протяжении проекта.
 
-## Expanding the ESLint configuration
+### **Выполненные задачи:**
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. **Страница интернет-магазина (Функциональный компонент):** Реализация страницы каталога (OnlineStorePage.tsx) и компонента товара (ShopItemFunc.tsx) с применением **функционального подхода**. Этот подход позволяет использовать современные возможности React, такие как **хуки** (useState для управления локальным состоянием), что делает код более лаконичным, легко тестируемым и современным. Функциональный компонент демонстрирует, как чистые функции могут принимать данные через пропсы и возвращать JSX-разметку.  
+2. **Страница интернет-магазина (Классовый компонент):** Параллельная реализация той же страницы (OnlineStorePageForClass.tsx) и компонента товара (ShopItemClass.tsx) с использованием **классов ES6**. Эта часть проекта подчеркивает использование метода **render()** и доступ к данным через **this.props**. Классовые компоненты необходимы для понимания жизненного цикла компонента (например, componentDidMount, componentDidUpdate) и работы с устаревшим кодом.  
+3. **Календарь (Задача со звёздочкой):** Разработан независимый, самодостаточный компонент **Календарь** (CalendarApp.tsx). Эта задача требовала более сложной логики работы с нативным **JavaScript Date API** для точного расчета дней недели, границ месяцев и дней, выходящих за пределы текущего месяца. Использование хука **useMemo** было критически важным для оптимизации, позволяя избежать лишних перерасчетов сложной сетки дат при каждом рендере. Кроме того, этот компонент демонстрирует преимущества **TypeScript Interface** для структурирования комплексных объектов данных (например, CalendarDateItem).
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## **Технологии**
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Проект создан с использованием следующих инструментов:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+* **React (v18+):** Основная библиотека для построения пользовательских интерфейсов.  
+* **TypeScript:** Использован для строгой типизации всего кода, включая пропсы и вспомогательные функции. Это не просто инструмент для устранения ошибок, но и мощное средство для улучшения читаемости кода, автодополнения (IntelliSense) и архитектурной целостности, особенно в сложных компонентах, таких как Календарь, где точность данных критически важна.  
+* **Vite:** Современный сборщик, использованный для быстрой настройки и запуска проекта. Vite обеспечивает мгновенный запуск сервера разработки (Instant Server Start) и высокую скорость горячей перезагрузки модулей (HMR), значительно ускоряя цикл разработки по сравнению с традиционными сборщиками.  
+* **CSS:** Все стили (кроме специфичных стилей календаря, которые инкапсулированы в компонент) расположены в src/assets/css/storeStyle.css и src/App.css. Стили календаря намеренно инкапсулированы (внутри компонента в теге \<style\>) для сохранения его независимости и предотвращения конфликтов стилей, что является хорошей практикой для переносимых UI-компонентов.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## **Инструкция по запуску проекта**
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Для запуска проекта необходимо, чтобы на вашей машине были установлены **Node.js** и **yarn** (или npm).
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### **Требования (Prerequisites)**
+
+* Node.js (рекомендуется LTS-версия 18 или выше)  
+* Yarn или npm (установщик пакетов)
+
+### **1\. Клонирование репозитория**
+
+git clone \<URL\_ВАШЕГО\_РЕПОЗИТОРИЯ\>  
+cd netology\_65\_react-components
+
+### **2\. Установка зависимостей**
+
+Перейдите в корневую папку проекта и установите все необходимые пакеты.
+
+yarn install  
+\# или npm install
+
+### **3\. Запуск приложения**
+
+Запустите проект в режиме разработки. Приложение будет доступно по адресу http://localhost:5173/ (или другому порту, указанному в консоли).
+
+yarn dev  
+\# или npm run dev
+
+## **Структура файлов (Ключевые элементы)**
+
+.  
+├── src/  
+│   ├── assets/  
+│   │   └── css/  
+│   │       └── storeStyle.css   \# Стили для страниц магазина  
+│   ├── components/  
+│   │   ├── type/  
+│   │   │   └── interface.tsx    \# Интерфейсы для пропсов товаров (TypeScript)  
+│   │   ├── ShopItemClass.tsx    \# Классовый компонент товара  
+│   │   └── ShopItemFunc.tsx     \# Функциональный компонент товара  
+│   ├── App.tsx                  \# Главный компонент, который рендерит одну из страниц  
+│   ├── CalendarApp.tsx          \# Компонент Календаря (TypeScript, useMemo)  
+│   ├── OnlineStorePage.tsx      \# Страница магазина (Функциональная)  
+│   ├── OnlineStorePageForClass.tsx \# Страница магазина (Классовая)  
+│   └── main.tsx                 \# Точка входа в приложение  
+└── README.md
+
+## **📧 Контакты**
+
+Если возникнут вопросы, пишите:
+
+* [LinkedIn](https://www.linkedin.com/in/dm-morozov/)  
+* [Telegram](https://t.me/dem2014)  
+* [GitHub](https://github.com/dm-morozov/)
